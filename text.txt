@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه لوازم خانگی</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">فروشگاه لوازم خانگی</h1>
+      <nav class="nav">
+        <a href="#products">محصولات</a>
+        <a href="#about">درباره</a>
+        <a href="#contact">تماس</a>
+        <a href="#cart">سبد خرید (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h2>به فروشگاه آنلاین لوازم خانگی خوش آمدید</h2>
+        <p>کالاهای باکیفیت، قیمت مناسب، ارسال سریع!</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="products" class="products">
+      <h2>محصولات</h2>
+      <div id="productCards" class="cards"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>دربارهٔ فروشگاه</h2>
+      <p>این فروشگاه نمونه برای نمایش محصولات لوازم خانگی است. می‌توانید محصولات خود را اضافه و مدیریت کنید.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>تماس با ما</h2>
+      <form id="contactForm" onsubmit="return false;">
+        <label>نام و نام خانوادگی
+          <input type="text" id="name" required />
+        </label>
+        <label>تلفن
+          <input type="tel" id="phone" required />
+        </label>
+        <label>پیام
+          <textarea id="message" rows="4"></textarea>
+        </label>
+        <button onclick="sendContact()">ارسال</button>
+      </form>
+    </section>
+
+    <section id="cart" class="cart">
+      <h2>سبد خرید</h2>
+      <div id="cartItems"></div>
+      <p>جمع کل: <span id="cartTotal">0</span> تومان</p>
+      <button onclick="checkout()">ثبت سفارش</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 فروشگاه لوازم خانگی — طراحی شده برای <strong>mohammad toosi</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

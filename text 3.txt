@@ -1,0 +1,45 @@
+const products=[
+  {id:1,title:"یخچال سامسونگ",price:12000000,img:"https://picsum.photos/seed/1/400/300"},
+  {id:2,title:"ماشین لباسشویی بوش",price:9000000,img:"https://picsum.photos/seed/2/400/300"},
+  {id:3,title:"تلویزیون ال‌جی 55 اینچ",price:8500000,img:"https://picsum.photos/seed/3/400/300"},
+  {id:4,title:"جاروبرقی فیلیپس",price:3200000,img:"https://picsum.photos/seed/4/400/300"},
+  {id:5,title:"مایکروویو پاناسونیک",price:2800000,img:"https://picsum.photos/seed/5/400/300"}
+];
+
+let cart=[];
+function renderProducts(){
+  const container=document.getElementById('productCards');
+  container.innerHTML='';
+  products.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`
+      <img src="${p.img}" alt="${p.title}">
+      <h4>${p.title}</h4>
+      <div class="meta"><span class="price">${formatToman(p.price)}</span></div>
+      <button onclick="addToCart(${p.id})">افزودن به سبد خرید</button>`;
+    container.appendChild(card);
+  });
+}
+
+function formatToman(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" تومان";}
+function addToCart(id){const prod=products.find(p=>p.id===id);if(!prod)return;cart.push(prod);updateCart();}
+function updateCart(){
+  const cartContainer=document.getElementById('cartItems');
+  cartContainer.innerHTML='';
+  let total=0;
+  cart.forEach((c,i)=>{total+=c.price;const div=document.createElement('div');div.innerHTML=`${c.title} - ${formatToman(c.price)} <button onclick="removeFromCart(${i})">حذف</button>`;cartContainer.appendChild(div);});
+  document.getElementById('cartTotal').innerText=formatToman(total);
+  document.getElementById('cartCount').innerText=cart.length;
+}
+function removeFromCart(idx){cart.splice(idx,1);updateCart();}
+function checkout(){if(!cart.length){alert("سبد خرید خالی است!");return;}alert("سفارش شما ثبت شد!");cart=[];updateCart();}
+function sendContact(){
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const message=document.getElementById('message').value.trim();
+  if(!name||!phone){alert('لطفاً نام و تلفن را وارد کنید');return;}
+  alert('پیام شما ارسال شد.\nما به زودی با شما تماس می‌گیریم.\n(این یک نسخهٔ نمونه است)');
+  document.getElementById('contactForm').reset();
+}
+document.addEventListener('DOMContentLoaded',()=>{renderProducts();});
